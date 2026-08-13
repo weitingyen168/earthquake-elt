@@ -79,6 +79,15 @@ python -m orchestration.flow --serve   # daily at 06:00 via Prefect
 
 ## Sample output
 
+![Seismicity results](assets/seismicity.png)
+
+Regenerate this chart from the built warehouse:
+
+```bash
+pip install -r requirements-dev.txt
+python -m analysis.plot_results
+```
+
 `agg_daily_seismicity` after one run (numbers vary with live data):
 
 | event_date | event_count | avg_magnitude | max_magnitude | strong_count | tsunami_count |

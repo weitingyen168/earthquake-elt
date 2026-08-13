@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_earthquakes
+    description: "Cleaned, deduplicated earthquake events (latest version per id)."
+    columns:
+      - name: event_id
+        description: "Unique USGS event identifier."
+        tests:
+          - not_null
+          - unique
+      - name: event_time
+        description: "Event origin time (UTC)."
+        tests:
+          - not_null
+      - name: magnitude
+        tests:
+          - not_null

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: seismic_raw
+    description: "Raw USGS earthquake records landed by the ingestion job."
+    schema: main
+    tables:
+      - name: raw_earthquakes
+        description: "Append-only flattened GeoJSON features (one row per fetch)."

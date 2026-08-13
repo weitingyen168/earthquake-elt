@@ -1,0 +1,10 @@
+# Local DuckDB profile. No credentials involved (file-based warehouse), so this
+# is safe to commit. DUCKDB_PATH lets the orchestrator inject an absolute path;
+# the default works when running dbt from this transform/ directory.
+seismic:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../warehouse/seismic.duckdb') }}"
+      threads: 4

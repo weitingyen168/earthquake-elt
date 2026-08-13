@@ -1,0 +1,34 @@
+# --- Warehouse & landed data (regenerable) ---
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+data/raw/*
+!data/raw/.gitkeep
+
+# --- dbt artifacts ---
+transform/target/
+transform/dbt_packages/
+transform/logs/
+transform/.user.yml
+logs/
+*.duckdb.tmp/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Prefect local ---
+.prefect/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: fct_earthquakes
+    description: "One row per earthquake event with a magnitude band."
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: magnitude_band
+        tests:
+          - accepted_values:
+              values: ["micro", "minor", "moderate", "strong"]
+
+  - name: agg_daily_seismicity
+    description: "Per-day counts and severity metrics."
+    columns:
+      - name: event_date
+        tests:
+          - not_null
+          - unique
+      - name: event_count
+        tests:
+          - not_null

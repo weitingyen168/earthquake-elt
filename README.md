@@ -1,11 +1,13 @@
 # Seismic ELT Pipeline
 
+![CI](https://github.com/weitingyen168/earthquake-elt/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.11-blue.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 An end-to-end **ELT data pipeline** that ingests live earthquake data from the
 public USGS feed, loads it into a **DuckDB** warehouse, transforms and tests it
 with **dbt**, and orchestrates the whole run with **Prefect** — all locally, no
 cloud account or API key required.
-
-![CI](https://github.com/weitingyen168/earthquake-elt/actions/workflows/ci.yml/badge.svg)
 
 ## Why this project
 
@@ -101,6 +103,13 @@ python -m analysis.plot_results
 pytest              # offline unit tests for the ingestion logic
 cd transform && dbt test   # data-quality tests (needs a built warehouse)
 ```
+
+Coverage is reported for the `ingestion` package via `pytest-cov` (configured in
+`pytest.ini`). The offline unit tests cover the pure record-mapping logic; the
+network fetch/load code in `ingestion/ingest.py`, the Prefect `orchestration`
+flow, and the `analysis` plotting script require live data, dbt, and a built
+warehouse, so they are validated by `dbt parse` in CI and by running the
+pipeline rather than by offline unit tests.
 
 ## What's kept out of git
 

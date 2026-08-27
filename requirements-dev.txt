@@ -1,3 +1,4 @@
 # Dev-only extras (not needed to run the pipeline).
 -r requirements.txt
 matplotlib==3.9.2
+pytest-cov==6.1.1

@@ -23,6 +23,10 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
 
 # --- Prefect local ---
 .prefect/
